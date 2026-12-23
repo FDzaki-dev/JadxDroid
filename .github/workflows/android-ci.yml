@@ -119,8 +119,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: ${{ steps.report.outputs.report_name || format('laporan-JadxDroid-{0}-run{1}', env.SHORT_SHA, github.run_number) }}
+          name: ${{ steps.report.outputs.report_name || format('JD_report_batchNA_run{0}', github.run_number) }}
           path: laporan-bundle/
+          overwrite: true
           retention-days: 7
 
       - name: Delete parts

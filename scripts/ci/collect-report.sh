@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds the report for Claude (laporan-<ID>.txt) from lint + detekt output and build logs, and stages it
+# Builds the report for Claude (JD_report_batch<B>_run<N>.txt) from lint + detekt output and build logs, and stages it
 # in laporan-bundle/ (the one report artifact). On any failed step, raw logs (log/) and tool reports
-# (laporan-tool/) are added to the bundle and the report is echoed to the run page.
+# (laporan-tool/) are added to the bundle.
 # Rule: tool unavailable / failed / report absent  =>  NOT VERIFIED (never "pass").
 set -u
 
@@ -13,9 +13,9 @@ RUN_NUMBER="${GITHUB_RUN_NUMBER:-local}"
 BATCH="$(grep -m1 -oE 'Batch v[0-9]+' PROJECT_STATE.md 2>/dev/null | head -n 1 | sed 's/Batch //')"
 BATCH="${BATCH:-vNA}"
 REPORT_ID="${PROJECT}_${BATCH}-${SHORT_SHA}-run${RUN_NUMBER}"
-REPORT_NAME="laporan-${REPORT_ID}"
+REPORT_NAME="JD_report_batch${BATCH#v}_run${RUN_NUMBER}"
 OUT="${REPORT_NAME}.txt"
-rm -f laporan-*.txt
+rm -f JD_report_*.txt
 LINT_REPORT="app/build/reports/lint/lint-results.txt"
 DETEKT_REPORT="app/build/reports/detekt/detekt.txt"
 MAX_LINES=400
@@ -110,32 +110,13 @@ if [ "$FAILED" -eq 1 ]; then
   done
 fi
 
-# Run-page summary: short status table always; details collapsed.
-status() { # <outcome> [required report file]
-  case "$1" in
-    success) if [ -n "${2:-}" ] && [ ! -f "$2" ]; then echo "⚠️ NOT VERIFIED"; else echo "✅ sukses"; fi ;;
-    failure) echo "❌ gagal" ;;
-    *) echo "⚠️ NOT VERIFIED" ;;
-  esac
-}
-fold() { # <title>; body from stdin
-  printf '<details>\n<summary>%s</summary>\n\n~~~~text\n' "$1"
-  head -n 40 | cut -c1-240
-  printf '~~~~\n\n</details>\n\n'
-}
+# Run-page summary: compile validation only (debug + release). Anything but success is GAGAL.
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
-  {
-    printf '### %s\n\n' "$REPORT_ID"
-    echo "| Debug | Release | Lint | Detekt |"
-    echo "|---|---|---|---|"
-    echo "| $(status "${DEBUG_OUTCOME:-}") | $(status "${RELEASE_OUTCOME:-}") |" \
-      "$(status "${LINT_OUTCOME:-}" "$LINT_REPORT") | $(status "${DETEKT_OUTCOME:-}" "$DETEKT_REPORT") |"
-    echo
-    section_build "assembleDebug" "${DEBUG_OUTCOME:-}" "debug" | fold "Build debug"
-    section_build "assembleRelease" "${RELEASE_OUTCOME:-}" "release" | fold "Build release"
-    section_lint | fold "Lint (maks 40 baris)"
-    section_detekt | fold "Detekt (maks 40 baris)"
-  } >> "$GITHUB_STEP_SUMMARY"
+  if [ "${DEBUG_OUTCOME:-}" = "success" ] && [ "${RELEASE_OUTCOME:-}" = "success" ]; then
+    echo "### ✅ LULUS — validasi compile"
+  else
+    echo "### ❌ GAGAL — validasi compile"
+  fi >> "$GITHUB_STEP_SUMMARY"
 fi
 
 {

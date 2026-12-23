@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Batch v22 (tanpa rilis) — 2026-12-23
+
+- Artefak laporan CI menjadi `JD_report_batch<B>_run<N>`; `jd report` disesuaikan.
+- Summary Android CI hanya LULUS/GAGAL validasi compile.
+
 ## Batch v21 (tanpa rilis) — 2026-12-23
 
 - Android CI: lint, detekt, debug, release berjalan sebagai 4 job paralel; job `report` menggabungkan hasil lalu menghapus artefak sementara.

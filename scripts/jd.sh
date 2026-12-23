@@ -22,7 +22,7 @@ case "${1:-help}" in
     git add -A && git commit -m "$2" && git push origin main ;;
   runs) gh run list --limit 8 ;;
   apk) fetch "$(last_run android-apk.yml --status success)" 'apk-*' ;;
-  report) fetch "$(last_run android-ci.yml --status completed)" 'laporan-*' ;;
+  report) fetch "$(last_run android-ci.yml --status completed)" 'JD_report_*' ;;
   release)
     [ -z "$(git status --porcelain)" ] || { echo "Ada perubahan belum di-commit."; exit 1; }
     git fetch -q origin main
