@@ -110,13 +110,22 @@ if [ "$FAILED" -eq 1 ]; then
   done
 fi
 
-# Run-page summary: compile validation only (debug + release). Anything but success is GAGAL.
+# Run-page summary: one line per tool. Anything not proven successful is GAGAL.
+# Lint runs with abortOnError=false, so it also needs a report without any Error line.
+mark() { if [ "$1" = "success" ]; then echo "✅ LULUS"; else echo "❌ GAGAL"; fi; }
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
-  if [ "${DEBUG_OUTCOME:-}" = "success" ] && [ "${RELEASE_OUTCOME:-}" = "success" ]; then
-    echo "### ✅ LULUS — validasi compile"
-  else
-    echo "### ❌ GAGAL — validasi compile"
-  fi >> "$GITHUB_STEP_SUMMARY"
+  LINT_RESULT="${LINT_OUTCOME:-}"
+  if [ ! -s "$LINT_REPORT" ] || grep -q ': Error: ' "$LINT_REPORT"; then LINT_RESULT=failure; fi
+  DETEKT_RESULT="${DETEKT_OUTCOME:-}"
+  [ -f "$DETEKT_REPORT" ] || DETEKT_RESULT=failure
+  {
+    echo "| Alat | Hasil |"
+    echo "|---|---|"
+    echo "| Compile debug | $(mark "${DEBUG_OUTCOME:-}") |"
+    echo "| Compile release | $(mark "${RELEASE_OUTCOME:-}") |"
+    echo "| Android Lint | $(mark "$LINT_RESULT") |"
+    echo "| Detekt | $(mark "$DETEKT_RESULT") |"
+  } >> "$GITHUB_STEP_SUMMARY"
 fi
 
 {

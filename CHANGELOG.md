@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Batch v23 (tanpa rilis) — 2026-12-23
+
+- Summary Android CI: LULUS/GAGAL per alat (compile debug, release, lint, detekt).
+- Summary bawaan setup-gradle dimatikan di semua workflow.
+
 ## Batch v22 (tanpa rilis) — 2026-12-23
 
 - Artefak laporan CI menjadi `JD_report_batch<B>_run<N>`; `jd report` disesuaikan.
