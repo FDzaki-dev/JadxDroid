@@ -94,14 +94,13 @@ causes() {
 # Run-page summary: readable on a phone without downloading anything.
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   {
-    echo "## Kegagalan: ${ID}"
+    echo "### ❌ ${FAILED_STEP} gagal"
     echo
-    echo "- Jenis: ${KIND}, versi/tag: \`${REF}\`, commit: \`${SHORT_SHA}\`"
-    echo "- Langkah gagal: **${FAILED_STEP}**"
+    echo "\`${REF}\` · commit \`${SHORT_SHA}\` · run #${RUN_NUMBER}"
     echo
-    echo '```'
-    sed -n '/== PENYEBAB/,/== TEMUAN TOOL/p' "$REPORT" | sed '1d;$d' | head -n 40
-    echo '```'
+    printf '<details>\n<summary>Penyebab (maks 40 baris)</summary>\n\n~~~~text\n'
+    sed -n '/== PENYEBAB/,/== TEMUAN TOOL/p' "$REPORT" | sed '1d;$d' | head -n 40 | cut -c1-240
+    printf '~~~~\n\n</details>\n'
   } >> "$GITHUB_STEP_SUMMARY"
 fi
 

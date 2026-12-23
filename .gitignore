@@ -10,3 +10,7 @@
 .cxx/
 captures/
 *.keystore
+release.keystore
+ci-logs/
+laporan-*
+failure-bundle/

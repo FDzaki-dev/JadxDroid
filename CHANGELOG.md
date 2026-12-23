@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Batch v19 (tanpa rilis) — 2026-12-23
+
+- README diringkas; detail dipindah ke `docs/`; riwayat PROJECT_STATE diarsipkan.
+- Shortcut `scripts/jd.sh`, template issue/PR, `.editorconfig`, `.gitattributes`.
+- Ringkasan halaman run: tabel status singkat, detail bisa dilipat.
+
 ## 1.5.6-android.13 — 2026-10-28
 - Memperbaiki kegagalan beruntun setelah heap habis (log: percobaan pertama `OutOfMemoryError`, percobaan kedua gagal memuat APK 51 MB dengan 4,4 MB heap bebas, lalu semua pass per-DEX gagal). Heap yang sudah penuh pada percobaan pertama tidak pernah pulih di proses yang sama, jadi tiap percobaan berikutnya mati seketika. Kini tiap langkah berjalan di proses dekompiler yang baru (`:jadx`, lalu `:jadx2`): bila langkah pertama (mode utuh) kehabisan memori atau prosesnya dimatikan sistem, langkah berikutnya (per-DEX, mulai hemat memori) berjalan di proses lain dengan heap bersih. Kegagalan langkah sebelumnya dikirim mentah ke langkah berikutnya dan dicatat di `JADXDROID-NOTES.txt` serta sebagai penyebab tersuppress di log.
 - Mode utuh hemat memori (1 thread) tidak lagi dijalankan antara mode utuh dan per-DEX di jalur proses terpisah (jalur cadangan di proses utama tetap memakainya): per-DEX lebih murah daripada mengulang seluruh APK dengan satu thread.

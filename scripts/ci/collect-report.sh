@@ -108,9 +108,34 @@ if [ "$FAILED" -eq 1 ]; then
   for f in "$DETEKT_REPORT" "$LINT_REPORT"; do
     if [ -s "$f" ]; then cp "$f" "$BUNDLE/laporan-tool/"; fi
   done
-  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
-    { echo "## Laporan: ${REPORT_ID}"; echo; echo '```'; head -n 60 "$OUT"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-  fi
+fi
+
+# Run-page summary: short status table always; details collapsed.
+status() { # <outcome> [required report file]
+  case "$1" in
+    success) if [ -n "${2:-}" ] && [ ! -f "$2" ]; then echo "⚠️ NOT VERIFIED"; else echo "✅ sukses"; fi ;;
+    failure) echo "❌ gagal" ;;
+    *) echo "⚠️ NOT VERIFIED" ;;
+  esac
+}
+fold() { # <title>; body from stdin
+  printf '<details>\n<summary>%s</summary>\n\n~~~~text\n' "$1"
+  head -n 40 | cut -c1-240
+  printf '~~~~\n\n</details>\n\n'
+}
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  {
+    printf '### %s\n\n' "$REPORT_ID"
+    echo "| Debug | Release | Lint | Detekt |"
+    echo "|---|---|---|---|"
+    echo "| $(status "${DEBUG_OUTCOME:-}") | $(status "${RELEASE_OUTCOME:-}") |" \
+      "$(status "${LINT_OUTCOME:-}" "$LINT_REPORT") | $(status "${DETEKT_OUTCOME:-}" "$DETEKT_REPORT") |"
+    echo
+    section_build "assembleDebug" "${DEBUG_OUTCOME:-}" "debug" | fold "Build debug"
+    section_build "assembleRelease" "${RELEASE_OUTCOME:-}" "release" | fold "Build release"
+    section_lint | fold "Lint (maks 40 baris)"
+    section_detekt | fold "Detekt (maks 40 baris)"
+  } >> "$GITHUB_STEP_SUMMARY"
 fi
 
 {

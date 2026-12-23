@@ -1,0 +1,9 @@
+name: Usulan fitur
+description: Ide atau perbaikan
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Kebutuhan
+    validations:
+      required: true
