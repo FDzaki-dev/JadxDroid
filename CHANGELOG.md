@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## Batch v29 (tanpa rilis) — 2026-12-24
+
+- CI: `jd release` menaikkan N otomatis dan menyusun catatan dari batch sejak rilis terakhir.
+
+## 1.5.6-android.14 — 2026-12-24
+
+- Tampilan baru bertema terang dengan kartu, status di atas, dan progres persen.
+- Aksi baru setelah dekompilasi: bagikan ZIP, salin lokasi, salin penyebab, dan coba lagi.
+- Gagal memeriksa update kini dijelaskan singkat, detail teknisnya bisa dilipat.
+- Status validasi: kompilasi, lint, dan detekt lulus di CI (run #25); uji perangkat belum.
+
 ## Batch v27 (tanpa rilis) — 2026-12-24
 
 - Tab Update: pesan gagal yang jelas, detail teknis bisa dilipat dan disalin; kartu rilis tidak lagi tertahan di "Mengambil info".

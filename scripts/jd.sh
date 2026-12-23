@@ -27,10 +27,32 @@ case "${1:-help}" in
     [ -z "$(git status --porcelain)" ] || { echo "Ada perubahan belum di-commit."; exit 1; }
     git fetch -q origin main
     [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] || { echo "HEAD belum sama dengan origin/main."; exit 1; }
-    VER="$(grep -m1 -oE '^## [0-9]+\.[0-9]+\.[0-9]+-android\.[0-9]+' CHANGELOG.md | cut -c4-)"
-    [ -z "$(git ls-remote --tags origin "v$VER")" ] || { echo "Tag v$VER sudah ada, naikkan N."; exit 1; }
+    # Version: a CHANGELOG section not tagged yet wins; otherwise the newest release tag with N + 1.
+    TAGS="$(git ls-remote --tags --refs origin 'v*-android.*' | sed 's#.*refs/tags/v##' | sort -V)"
+    LAST="$(tail -n 1 <<< "$TAGS")"
+    VER="$(grep -m1 -oE '^## [0-9]+\.[0-9]+\.[0-9]+-android\.[0-9]+' CHANGELOG.md | cut -c4- || true)"
+    NEW_SECTION=""
+    if [ -z "$VER" ] || grep -qxF "$VER" <<< "$TAGS" || [ "$(printf '%s\n%s\n' "$LAST" "$VER" | sort -V | tail -n 1)" != "$VER" ]; then
+      [ -n "$LAST" ] || { echo "Belum ada tag rilis; tulis bagian versi di CHANGELOG.md."; exit 1; }
+      VER="${LAST%.*}.$(( ${LAST##*.} + 1 ))"
+      # Notes: bullets of batch sections that did not exist at the last release.
+      git fetch -q origin tag "v$LAST"
+      NOTES="$(awk '
+        NR == FNR { if (/^## Batch /) old[$2 " " $3] = 1; next }
+        /^## / { take = /^## Batch / && !(($2 " " $3) in old); next }
+        take && /^- / && !/^- (Status validasi|CI:|Android CI|Summary|Artefak)/
+      ' <(git show "v$LAST:CHANGELOG.md") CHANGELOG.md)"
+      NEW_SECTION="## $VER — $(date +%F)"$'\n\n'"${NOTES:-- Pemeliharaan internal.}"$'\n'"- Status validasi: uji perangkat belum dicatat."
+      printf '\n%s\n\n' "$NEW_SECTION"
+    fi
     read -r -p "Rilis v$VER? (y/N) " ok
     [ "$ok" = "y" ] || exit 0
+    if [ -n "$NEW_SECTION" ]; then
+      TMP="$(mktemp)"
+      { echo "# CHANGELOG"; printf '\n%s\n' "$NEW_SECTION"; tail -n +2 CHANGELOG.md; } > "$TMP"
+      cat "$TMP" > CHANGELOG.md && rm -f "$TMP"
+      git add CHANGELOG.md && git commit -qm "Rilis $VER: catatan otomatis" && git push -q origin HEAD:main
+    fi
     git tag -a "v$VER" -m "JadxDroid $VER" && git push origin "v$VER" ;;
   open) gh repo view --web ;;
   alias)
