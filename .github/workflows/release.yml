@@ -101,7 +101,7 @@ jobs:
         run: |
           source scripts/ci/lib.sh
           chmod +x gradlew
-          ./gradlew detekt lintDebug assembleRelease --continue -PreleaseVersion="$VERSION" 2>&1 | tee ci-logs/build-release.log
+          ./gradlew detekt lintDebug assembleRelease --continue --configuration-cache --configuration-cache-problems=warn -PreleaseVersion="$VERSION" 2>&1 | tee ci-logs/build-release.log
 
       - name: Quality gate (NewApi)
         id: gate
@@ -164,6 +164,7 @@ jobs:
         with:
           name: apk-JadxDroid-${{ env.VERSION }}-dryrun-run${{ github.run_number }}
           path: dist/
+          compression-level: 1
           retention-days: 7
 
       # ---- Artifact path 2 of 2: report for Claude, only when this run failed (published releases create no artifact) ----

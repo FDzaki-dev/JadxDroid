@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## Batch v21 (tanpa rilis) — 2026-12-23
+
+- Android CI: lint, detekt, debug, release berjalan sebagai 4 job paralel; job `report` menggabungkan hasil lalu menghapus artefak sementara.
+- Status validasi: NOT VERIFIED (run GitHub Actions).
+
+## Batch v20 (tanpa rilis) — 2026-12-23
+
+- CI: configuration cache (task paralel dalam modul, tidak disimpan antar-run) di semua workflow.
+- CI: run lama dibatalkan saat ada push baru (APK dan CI); `lintVitalRelease` dilewati di keduanya (Release tetap menjalankannya).
+- CI: kompresi artefak dikurangi; heap Gradle 4g dengan ParallelGC.
+- Status validasi: NOT VERIFIED (run GitHub Actions).
+
 ## Batch v19 (tanpa rilis) — 2026-12-23
 
 - README diringkas; detail dipindah ke `docs/`; riwayat PROJECT_STATE diarsipkan.

@@ -1,10 +1,13 @@
 # PROJECT_STATE — JadxDroid
 
 ## [RESUME POINT]
+[Batch v21: Android CI fan-out/fan-in] -> [VERIFIED lokal: parse YAML, simulasi laporan; NOT VERIFIED: run GitHub Actions] -> [Push, cek 4 job + report]
+[Batch v20: akselerasi workflow CI] -> [VERIFIED lokal: parse YAML; NOT VERIFIED: run GitHub Actions] -> [Push, cek ketiga workflow dan bandingkan durasi]
+Alasan 4 file: 3 workflow + gradle.properties diminta dipercepat bersama.
 [Batch v19: restrukturisasi dokumentasi, shortcut, ringkasan CI dilipat] -> [VERIFIED lokal: bash -n dan simulasi skrip laporan; NOT VERIFIED: run GitHub Actions] -> [Push, cek halaman Summary Android CI]
 [Batch v18, belum selesai: OOM beruntun, dekompilasi per proses (versi 1.5.6-android.13)] -> [NOT VERIFIED: build, lint, detekt, uji perangkat belum tercatat] -> [Uji ulang APK yang sama, baca JADXDROID-NOTES.txt; kandidat: SPLIT_HEAP_RATIO, resume dari kelas selesai]
 
-Commit message batch: Batch v19: rapikan repo, shortcut, ringkasan CI dilipat
+Commit message batch: Batch v21: Android CI paralel fan-in
 
 ## Fakta proyek
 - Modul: `:app`, `:jadx-engine`; JADX asli di `third_party/jadx/` (tidak diubah).

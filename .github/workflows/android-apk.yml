@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 defaults:
   run:
     shell: bash
@@ -49,7 +53,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew assembleDebug assembleRelease
+        run: ./gradlew assembleDebug assembleRelease -x lintVitalRelease --configuration-cache --configuration-cache-problems=warn
 
       - name: Upload APK
         uses: actions/upload-artifact@v6
@@ -57,4 +61,5 @@ jobs:
           name: apk-JadxDroid-${{ env.SHORT_SHA }}-run${{ github.run_number }}
           path: app/build/outputs/apk/**/*.apk
           if-no-files-found: error
+          compression-level: 0
           retention-days: 7
