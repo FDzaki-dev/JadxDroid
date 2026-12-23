@@ -1,6 +1,8 @@
 # PROJECT_STATE — JadxDroid
 
 ## [RESUME POINT]
+[Batch v24: summary detail + UI baru] -> [VERIFIED lokal: simulasi summary; NOT VERIFIED: compile, lint, detekt, uji perangkat] -> [Push, cek Summary, pasang APK, coba Bagikan ZIP]
+Alasan banyak file: refactor UI + detail summary diminta sekaligus; tema kini terang statis (dark mode dihapus).
 [Batch v23: summary per alat, summary Gradle dimatikan] -> [VERIFIED: run20 v22 LULUS; lokal simulasi v23; NOT VERIFIED: run v23] -> [Push, cek Summary]
 Alasan 4 file: summary Gradle diatur di 3 workflow + tabel di collect-report.sh.
 [Batch v22: label artefak laporan + summary LULUS/GAGAL] -> [VERIFIED: run19 v21 compile/lint/detekt sukses; lokal simulasi v22; NOT VERIFIED: run v22] -> [Push, cek nama artefak dan Summary]
@@ -10,7 +12,7 @@ Alasan 4 file: 3 workflow + gradle.properties diminta dipercepat bersama.
 [Batch v19: restrukturisasi dokumentasi, shortcut, ringkasan CI dilipat] -> [VERIFIED lokal: bash -n dan simulasi skrip laporan; NOT VERIFIED: run GitHub Actions] -> [Push, cek halaman Summary Android CI]
 [Batch v18, belum selesai: OOM beruntun, dekompilasi per proses (versi 1.5.6-android.13)] -> [NOT VERIFIED: build, lint, detekt, uji perangkat belum tercatat] -> [Uji ulang APK yang sama, baca JADXDROID-NOTES.txt; kandidat: SPLIT_HEAP_RATIO, resume dari kelas selesai]
 
-Commit message batch: Batch v23: summary per alat tanpa summary Gradle
+Commit message batch: Batch v24: UI baru dan summary CI detail
 
 ## Fakta proyek
 - Modul: `:app`, `:jadx-engine`; JADX asli di `third_party/jadx/` (tidak diubah).

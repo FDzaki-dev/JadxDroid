@@ -110,21 +110,56 @@ if [ "$FAILED" -eq 1 ]; then
   done
 fi
 
-# Run-page summary: one line per tool. Anything not proven successful is GAGAL.
+# Run-page summary: result and evidence per tool. Anything not proven successful is GAGAL.
 # Lint runs with abortOnError=false, so it also needs a report without any Error line.
 mark() { if [ "$1" = "success" ]; then echo "✅ LULUS"; else echo "❌ GAGAL"; fi; }
+duration() { # <log name>
+  local t
+  t="$(grep -oE '^BUILD (SUCCESSFUL|FAILED) in .*' "ci-logs/$1.log" 2>/dev/null | tail -n 1 | sed 's/.* in //')"
+  echo "${t:-tidak tercatat}"
+}
+tasks() { # <log name>
+  local t
+  t="$(grep -E '^[0-9]+ actionable tasks?:' "ci-logs/$1.log" 2>/dev/null | tail -n 1)"
+  echo "${t:-task tidak tercatat}"
+}
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   LINT_RESULT="${LINT_OUTCOME:-}"
-  if [ ! -s "$LINT_REPORT" ] || grep -q ': Error: ' "$LINT_REPORT"; then LINT_RESULT=failure; fi
+  LINT_DETAIL="laporan tidak ada"
+  if [ -s "$LINT_REPORT" ]; then
+    ERRORS="$(grep -c ': Error: ' "$LINT_REPORT")"
+    [ "$ERRORS" -eq 0 ] || LINT_RESULT=failure
+    LINT_DETAIL="${ERRORS} error · $(section_lint | grep '^TEMUAN LINT' | sed 's/.*disaring): //; s/ |.*//') temuan setelah filter"
+  else
+    LINT_RESULT=failure
+  fi
   DETEKT_RESULT="${DETEKT_OUTCOME:-}"
-  [ -f "$DETEKT_REPORT" ] || DETEKT_RESULT=failure
+  DETEKT_DETAIL="laporan tidak ada"
+  if [ -f "$DETEKT_REPORT" ]; then
+    DETEKT_DETAIL="$(grep -c . "$DETEKT_REPORT") temuan"
+  else
+    DETEKT_RESULT=failure
+  fi
   {
-    echo "| Alat | Hasil |"
-    echo "|---|---|"
-    echo "| Compile debug | $(mark "${DEBUG_OUTCOME:-}") |"
-    echo "| Compile release | $(mark "${RELEASE_OUTCOME:-}") |"
-    echo "| Android Lint | $(mark "$LINT_RESULT") |"
-    echo "| Detekt | $(mark "$DETEKT_RESULT") |"
+    echo "### Batch ${BATCH} · run #${RUN_NUMBER} · \`${SHORT_SHA}\`"
+    echo
+    echo "| Alat | Hasil | Detail | Durasi |"
+    echo "|---|---|---|---|"
+    echo "| Compile debug | $(mark "${DEBUG_OUTCOME:-}") | $(tasks debug) | $(duration debug) |"
+    echo "| Compile release (R8) | $(mark "${RELEASE_OUTCOME:-}") | $(tasks release) | $(duration release) |"
+    echo "| Android Lint | $(mark "$LINT_RESULT") | ${LINT_DETAIL} | $(duration lint) |"
+    echo "| Detekt | $(mark "$DETEKT_RESULT") | ${DETEKT_DETAIL} | $(duration detekt) |"
+    # Causes are listed only for what did not pass.
+    for item in "debug:${DEBUG_OUTCOME:-}" "release:${RELEASE_OUTCOME:-}" "lint:$LINT_RESULT" "detekt:$DETEKT_RESULT"; do
+      [ "${item#*:}" != "success" ] || continue
+      printf '\n#### Penyebab: %s\n\n~~~~text\n' "${item%%:*}"
+      case "${item%%:*}" in
+        lint) section_lint ;;
+        detekt) section_detekt ;;
+        *) section_build "${item%%:*}" failure "${item%%:*}" ;;
+      esac | head -n 30 | cut -c1-200
+      printf '~~~~\n'
+    done
   } >> "$GITHUB_STEP_SUMMARY"
 fi
 

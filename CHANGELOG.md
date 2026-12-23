@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Batch v24 (tanpa rilis) — 2026-12-23
+
+- UI: kartu timbul tema terang (warna dinamis dan dark mode dihapus), status di atas, progres persen.
+- Aksi baru: Bagikan ZIP, salin lokasi, salin penyebab, coba lagi.
+- Summary CI: detail, durasi, dan penyebab per alat.
+- Status validasi: NOT VERIFIED.
+
 ## Batch v23 (tanpa rilis) — 2026-12-23
 
 - Summary Android CI: LULUS/GAGAL per alat (compile debug, release, lint, detekt).

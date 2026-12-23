@@ -11,7 +11,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -42,7 +41,7 @@ fun UpdateScreen(state: UpdateUiState, actions: UpdateActions) {
     ) {
         Text(stringResource(R.string.update_title), style = MaterialTheme.typography.headlineSmall)
         SnapshotCard(state)
-        UpdateStatusSection(state, actions)
+        SectionCard(stringResource(R.string.update_status_title)) { UpdateStatusSection(state, actions) }
     }
 }
 
@@ -50,19 +49,16 @@ fun UpdateScreen(state: UpdateUiState, actions: UpdateActions) {
 private fun SnapshotCard(state: UpdateUiState) {
     val context = LocalContext.current
     val release = state.release
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.update_snapshot_title), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(R.string.update_installed, state.installed.name, state.installed.code))
-            if (release == null) {
-                Text(stringResource(R.string.update_snapshot_loading), style = MaterialTheme.typography.bodySmall)
-            } else {
-                val size = Formatter.formatShortFileSize(context, release.asset.size)
-                Text(stringResource(R.string.update_latest, release.versionName, release.publishedDate, size))
-                if (release.notes.isNotBlank()) {
-                    Text(stringResource(R.string.update_notes_label), style = MaterialTheme.typography.titleSmall)
-                    Text(release.notes, style = MaterialTheme.typography.bodySmall)
-                }
+    SectionCard(stringResource(R.string.update_snapshot_title)) {
+        Text(stringResource(R.string.update_installed, state.installed.name, state.installed.code))
+        if (release == null) {
+            Text(stringResource(R.string.update_snapshot_loading), style = MaterialTheme.typography.bodySmall)
+        } else {
+            val size = Formatter.formatShortFileSize(context, release.asset.size)
+            Text(stringResource(R.string.update_latest, release.versionName, release.publishedDate, size))
+            if (release.notes.isNotBlank()) {
+                Text(stringResource(R.string.update_notes_label), style = MaterialTheme.typography.titleSmall)
+                Text(release.notes, style = MaterialTheme.typography.bodySmall)
             }
         }
     }
