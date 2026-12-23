@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.5.6-android.15 — 2026-12-23
+
+- Pesan yang jelas saat GitHub membatasi jumlah pengecekan update.
+- Status validasi: kompilasi, lint, dan detekt lulus di CI; uji perangkat belum.
+
 ## Batch v31 (tanpa rilis) — 2026-12-24
 
 - Pesan yang jelas saat GitHub membatasi jumlah pengecekan update.
