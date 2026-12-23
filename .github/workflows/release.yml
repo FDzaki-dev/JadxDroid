@@ -7,8 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Uji coba tanpa publikasi, format X.Y.Z-android.N"
+        description: "Versi X.Y.Z-android.N"
         required: true
+      publish:
+        description: "Terbitkan (harus dijalankan pada tag v<versi>)"
+        type: boolean
+        default: false
 
 concurrency:
   group: release-${{ github.ref }}
@@ -27,7 +31,7 @@ jobs:
       id-token: write
       attestations: write
     env:
-      PUBLISH: ${{ github.event_name == 'push' }}
+      PUBLISH: ${{ github.event_name == 'push' || (inputs.publish && github.ref_type == 'tag') }}
     steps:
       - uses: actions/checkout@v6
 
@@ -44,6 +48,9 @@ jobs:
           fi
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-android\.[0-9]+$ ]]; then
             ci_fail version "Versi tidak valid: '$VERSION' (format X.Y.Z-android.N)"
+          fi
+          if [ "$PUBLISH" = "true" ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            ci_fail version "Tag $GITHUB_REF_NAME tidak cocok dengan versi $VERSION"
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 

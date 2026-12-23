@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Batch v30 (tanpa rilis) — 2026-12-24
+
+- CI: rilis otomatis bila semua cek lulus dan kode aplikasi berubah sejak rilis terakhir.
+
 ## Batch v29 (tanpa rilis) — 2026-12-24
 
 - CI: `jd release` menaikkan N otomatis dan menyusun catatan dari batch sejak rilis terakhir.

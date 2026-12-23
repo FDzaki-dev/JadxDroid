@@ -93,6 +93,8 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      passed: ${{ steps.gate.outputs.passed }}
     permissions:
       contents: read
       actions: write
@@ -104,6 +106,15 @@ jobs:
         with:
           pattern: ci-part-*
           merge-multiple: true
+
+      - name: Gate
+        id: gate
+        run: |
+          passed=true
+          for n in lint detekt debug release; do
+            [ "$(cat "ci-logs/$n.outcome" 2>/dev/null)" = "success" ] || passed=false
+          done
+          echo "passed=$passed" >> "$GITHUB_OUTPUT"
 
       - name: Collect report
         id: report
@@ -135,3 +146,21 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" \
             --jq '.artifacts[] | select(.name | startswith("ci-part-")) | .id' |
             while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done
+
+  auto-release:
+    needs: report
+    if: ${{ !cancelled() && needs.report.outputs.passed == 'true' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Release if the app changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/auto-release.sh

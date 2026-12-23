@@ -1,6 +1,7 @@
 # PROJECT_STATE — JadxDroid
 
 ## [RESUME POINT]
+[Batch v30: rilis otomatis] -> [VERIFIED: simulasi git lokal; NOT VERIFIED: di GitHub Actions] -> [Push, cek job auto-release dan workflow Release]
 [Batch v29: jd release menaikkan versi otomatis] -> [VERIFIED: simulasi git lokal; NOT VERIFIED: di Termux, workflow Release] -> [Push, jd release]
 [Rilis 1.5.6-android.14] -> [VERIFIED: run25 v27 compile/lint/detekt LULUS; NOT VERIFIED: workflow Release, uji perangkat] -> [Push, jd release, update dari aplikasi]
 [Batch v27: pesan gagal update] -> [NOT VERIFIED: compile, lint, uji perangkat] -> [Push, cek CI, pasang APK release]
@@ -17,7 +18,7 @@ Alasan 4 file: 3 workflow + gradle.properties diminta dipercepat bersama.
 [Batch v19: restrukturisasi dokumentasi, shortcut, ringkasan CI dilipat] -> [VERIFIED lokal: bash -n dan simulasi skrip laporan; NOT VERIFIED: run GitHub Actions] -> [Push, cek halaman Summary Android CI]
 [Batch v18, belum selesai: OOM beruntun, dekompilasi per proses (versi 1.5.6-android.13)] -> [NOT VERIFIED: build, lint, detekt, uji perangkat belum tercatat] -> [Uji ulang APK yang sama, baca JADXDROID-NOTES.txt; kandidat: SPLIT_HEAP_RATIO, resume dari kelas selesai]
 
-Commit message batch: Batch v29: versi rilis naik otomatis
+Commit message batch: Batch v30: rilis otomatis
 
 ## Fakta proyek
 - Modul: `:app`, `:jadx-engine`; JADX asli di `third_party/jadx/` (tidak diubah).
