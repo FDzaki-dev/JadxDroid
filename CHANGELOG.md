@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Batch v26 (tanpa rilis) — 2026-12-24
+
+- Format teks progres diperbaiki (warning lint PluralsCandidate).
+
 ## Batch v25 (tanpa rilis) — 2026-12-24
 
 - Halaman rilis: ringkasan di atas; detail, unduhan, dan verifikasi bisa dilipat.

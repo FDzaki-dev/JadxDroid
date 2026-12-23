@@ -1,6 +1,7 @@
 # PROJECT_STATE — JadxDroid
 
 ## [RESUME POINT]
+[Batch v26: warning PluralsCandidate] -> [VERIFIED: run22 v24 compile/lint/detekt LULUS; NOT VERIFIED: run v26, uji perangkat UI] -> [Push, pasang APK release, cek UI]
 [Batch v25: halaman rilis lipat] -> [VERIFIED lokal: render catatan rilis; NOT VERIFIED: workflow Release] -> [Uji coba manual Release, lalu tag versi baru]
 [Batch v24: summary detail + UI baru] -> [VERIFIED lokal: simulasi summary; NOT VERIFIED: compile, lint, detekt, uji perangkat] -> [Push, cek Summary, pasang APK, coba Bagikan ZIP]
 Alasan banyak file: refactor UI + detail summary diminta sekaligus; tema kini terang statis (dark mode dihapus).
@@ -13,7 +14,7 @@ Alasan 4 file: 3 workflow + gradle.properties diminta dipercepat bersama.
 [Batch v19: restrukturisasi dokumentasi, shortcut, ringkasan CI dilipat] -> [VERIFIED lokal: bash -n dan simulasi skrip laporan; NOT VERIFIED: run GitHub Actions] -> [Push, cek halaman Summary Android CI]
 [Batch v18, belum selesai: OOM beruntun, dekompilasi per proses (versi 1.5.6-android.13)] -> [NOT VERIFIED: build, lint, detekt, uji perangkat belum tercatat] -> [Uji ulang APK yang sama, baca JADXDROID-NOTES.txt; kandidat: SPLIT_HEAP_RATIO, resume dari kelas selesai]
 
-Commit message batch: Batch v25: catatan rilis ringkas dan bisa dilipat
+Commit message batch: Batch v26: bereskan warning lint progres
 
 ## Fakta proyek
 - Modul: `:app`, `:jadx-engine`; JADX asli di `third_party/jadx/` (tidak diubah).

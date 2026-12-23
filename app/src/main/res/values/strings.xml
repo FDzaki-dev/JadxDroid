@@ -37,7 +37,7 @@
 	<string name="phase_done">Selesai.</string>
 	<string name="phase_failed">Gagal.</string>
 	<string name="phase_cancelled">Dibatalkan.</string>
-	<string name="progress_format">%1$d%% · %2$d dari %3$d</string>
+	<string name="progress_format">%1$d%% · %2$d/%3$d</string>
 	<string name="file_label">File: %1$s</string>
 	<string name="result_path">Hasil: %1$s</string>
 	<string name="result_counts">Error: %1$d, peringatan: %2$d</string>
