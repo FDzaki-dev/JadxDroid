@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.5.6-android.16 — 2026-12-23
+
+- Pesan yang jelas saat GitHub membatasi jumlah pengecekan update.
+- Status validasi: kompilasi, lint, dan detekt lulus di CI; uji perangkat belum.
+
 ## Batch v32 (tanpa rilis) — 2026-12-24
 
 - CI: Release mengulang build hingga 3 kali bila server dependency menolak (429/5xx).
