@@ -149,8 +149,13 @@ private fun FailureStatus(
     var showDetail by rememberSaveable { mutableStateOf(false) }
     val raw = failure.orEmpty()
     val offline = "UnknownHostException" in raw || "SocketTimeoutException" in raw || "ConnectException" in raw
+    val advice = when {
+        "rate limit" in raw -> R.string.failure_rate_limit
+        offline -> R.string.failure_offline
+        else -> R.string.failure_generic
+    }
     Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
-    Text(stringResource(if (offline) R.string.failure_offline else R.string.failure_generic))
+    Text(stringResource(advice))
     Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text(stringResource(retryLabel)) }
     OutlinedButton(onClick = { showDetail = !showDetail }, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(if (showDetail) R.string.action_hide_detail else R.string.action_show_detail))

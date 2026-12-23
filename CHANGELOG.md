@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Batch v31 (tanpa rilis) — 2026-12-24
+
+- Pesan yang jelas saat GitHub membatasi jumlah pengecekan update.
+
 ## Batch v30 (tanpa rilis) — 2026-12-24
 
 - CI: rilis otomatis bila semua cek lulus dan kode aplikasi berubah sejak rilis terakhir.

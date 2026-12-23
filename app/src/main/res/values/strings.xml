@@ -60,4 +60,5 @@
 	<string name="failure_generic">Coba lagi. Kalau tetap gagal, buka detail dan salin penyebabnya.</string>
 	<string name="action_show_detail">Lihat detail teknis</string>
 	<string name="action_hide_detail">Sembunyikan detail</string>
+	<string name="failure_rate_limit">GitHub membatasi jumlah pengecekan dari jaringan ini. Aplikasi Anda tidak rusak; coba lagi sekitar satu jam lagi atau ganti jaringan.</string>
 </resources>
