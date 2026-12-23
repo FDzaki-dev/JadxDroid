@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Batch v32 (tanpa rilis) — 2026-12-24
+
+- CI: Release mengulang build hingga 3 kali bila server dependency menolak (429/5xx).
+
 ## Batch v31 (tanpa rilis) — 2026-12-24
 
 - Pesan yang jelas saat GitHub membatasi jumlah pengecekan update.

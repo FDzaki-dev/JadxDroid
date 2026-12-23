@@ -1,6 +1,7 @@
 # PROJECT_STATE — JadxDroid
 
 ## [RESUME POINT]
+[BUG: Release android.15 gagal, Maven Central 429] -> [v32: retry ditambahkan; NOT VERIFIED di Actions] -> [Re-run failed jobs Release #15]
 [Batch v31: pesan rate limit] -> [VERIFIED: android.14 terpasang dari rilis otomatis; NOT VERIFIED: compile v31] -> [Push, cek auto-release android.15]
 [Batch v30: rilis otomatis] -> [VERIFIED: simulasi git lokal; NOT VERIFIED: di GitHub Actions] -> [Push, cek job auto-release dan workflow Release]
 [Batch v29: jd release menaikkan versi otomatis] -> [VERIFIED: simulasi git lokal; NOT VERIFIED: di Termux, workflow Release] -> [Push, jd release]
@@ -19,7 +20,7 @@ Alasan 4 file: 3 workflow + gradle.properties diminta dipercepat bersama.
 [Batch v19: restrukturisasi dokumentasi, shortcut, ringkasan CI dilipat] -> [VERIFIED lokal: bash -n dan simulasi skrip laporan; NOT VERIFIED: run GitHub Actions] -> [Push, cek halaman Summary Android CI]
 [Batch v18, belum selesai: OOM beruntun, dekompilasi per proses (versi 1.5.6-android.13)] -> [NOT VERIFIED: build, lint, detekt, uji perangkat belum tercatat] -> [Uji ulang APK yang sama, baca JADXDROID-NOTES.txt; kandidat: SPLIT_HEAP_RATIO, resume dari kelas selesai]
 
-Commit message batch: Batch v31: pesan batas pengecekan GitHub
+Commit message batch: Batch v32: Release ulangi unduhan yang ditolak
 
 ## Fakta proyek
 - Modul: `:app`, `:jadx-engine`; JADX asli di `third_party/jadx/` (tidak diubah).

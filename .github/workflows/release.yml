@@ -99,7 +99,17 @@ jobs:
         run: |
           source scripts/ci/lib.sh
           chmod +x gradlew
-          ./gradlew detekt lintDebug assembleRelease --continue --configuration-cache --configuration-cache-problems=warn -PreleaseVersion="$VERSION" 2>&1 | tee ci-logs/build-release.log
+          # Retry only when a repository refused or dropped a download (e.g. Maven Central 429); real failures stop at once.
+          for attempt in 1 2 3; do
+            if ./gradlew detekt lintDebug assembleRelease --continue --configuration-cache --configuration-cache-problems=warn -PreleaseVersion="$VERSION" 2>&1 | tee ci-logs/build-release.log; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ] || ! grep -qE 'status code (429|5[0-9]{2})|Read timed out|Connection reset' ci-logs/build-release.log; then
+              exit 1
+            fi
+            echo "Unduhan dependency ditolak; mencoba lagi dalam $((attempt * 90)) detik."
+            sleep $((attempt * 90))
+          done
 
       - name: Quality gate (NewApi)
         id: gate
