@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Batch v25 (tanpa rilis) — 2026-12-24
+
+- Halaman rilis: ringkasan di atas; detail, unduhan, dan verifikasi bisa dilipat.
+- Aset mapping dikompres menjadi `.txt.gz`.
+- Status validasi: NOT VERIFIED (workflow Release).
+
 ## Batch v24 (tanpa rilis) — 2026-12-23
 
 - UI: kartu timbul tema terang (warna dinamis dan dark mode dihapus), status di atas, progres persen.
