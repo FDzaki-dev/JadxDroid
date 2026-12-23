@@ -21,9 +21,9 @@
 	<string name="update_bytes">%1$s / %2$s</string>
 	<string name="update_ready">Unduhan terverifikasi (SHA-256 %1$s…).</string>
 	<string name="update_installing">Menunggu konfirmasi pemasangan dari sistem…</string>
-	<string name="update_failure_check">Gagal memeriksa pembaruan. Penyebab (mentah):</string>
-	<string name="update_failure_download">Gagal mengunduh. Penyebab (mentah):</string>
-	<string name="update_failure_install">Gagal memasang. Penyebab (mentah):</string>
+	<string name="update_failure_check">Gagal memeriksa pembaruan.</string>
+	<string name="update_failure_download">Gagal mengunduh.</string>
+	<string name="update_failure_install">Gagal memasang.</string>
 	<string name="action_check">Periksa lagi</string>
 	<string name="action_download">Unduh &amp; pasang</string>
 	<string name="action_install">Pasang sekarang</string>
@@ -55,4 +55,9 @@
 	<string name="action_retry">Coba lagi dengan file yang sama</string>
 	<string name="share_missing">ZIP tidak ditemukan. Mungkin sudah dipindah atau dihapus.</string>
 	<string name="update_status_title">Status</string>
+	<string name="update_snapshot_unavailable">Info rilis belum bisa diambil.</string>
+	<string name="failure_offline">GitHub tidak bisa dijangkau. Cek internet, Private DNS, VPN, atau aplikasi pemblokir, lalu coba lagi.</string>
+	<string name="failure_generic">Coba lagi. Kalau tetap gagal, buka detail dan salin penyebabnya.</string>
+	<string name="action_show_detail">Lihat detail teknis</string>
+	<string name="action_hide_detail">Sembunyikan detail</string>
 </resources>

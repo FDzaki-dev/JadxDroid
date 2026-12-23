@@ -17,6 +17,10 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -52,7 +56,9 @@ private fun SnapshotCard(state: UpdateUiState) {
     SectionCard(stringResource(R.string.update_snapshot_title)) {
         Text(stringResource(R.string.update_installed, state.installed.name, state.installed.code))
         if (release == null) {
-            Text(stringResource(R.string.update_snapshot_loading), style = MaterialTheme.typography.bodySmall)
+            val failed = state.phase == UpdatePhase.CHECK_FAILED
+            val note = if (failed) R.string.update_snapshot_unavailable else R.string.update_snapshot_loading
+            Text(stringResource(note), style = MaterialTheme.typography.bodySmall)
         } else {
             val size = Formatter.formatShortFileSize(context, release.asset.size)
             Text(stringResource(R.string.update_latest, release.versionName, release.publishedDate, size))
@@ -139,9 +145,22 @@ private fun FailureStatus(
     @StringRes retryLabel: Int,
     onRetry: () -> Unit,
 ) {
-    Text(stringResource(label), style = MaterialTheme.typography.titleSmall)
-    SelectionContainer {
-        Text(failure.orEmpty(), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+    val context = LocalContext.current
+    var showDetail by rememberSaveable { mutableStateOf(false) }
+    val raw = failure.orEmpty()
+    val offline = "UnknownHostException" in raw || "SocketTimeoutException" in raw || "ConnectException" in raw
+    Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(if (offline) R.string.failure_offline else R.string.failure_generic))
+    Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text(stringResource(retryLabel)) }
+    OutlinedButton(onClick = { showDetail = !showDetail }, modifier = Modifier.fillMaxWidth()) {
+        Text(stringResource(if (showDetail) R.string.action_hide_detail else R.string.action_show_detail))
     }
-    Button(onClick = onRetry) { Text(stringResource(retryLabel)) }
+    if (showDetail) {
+        OutlinedButton(onClick = { context.copyText(raw) }, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.action_copy_failure))
+        }
+        SelectionContainer {
+            Text(raw, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+        }
+    }
 }

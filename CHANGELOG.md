@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Batch v27 (tanpa rilis) — 2026-12-24
+
+- Tab Update: pesan gagal yang jelas, detail teknis bisa dilipat dan disalin; kartu rilis tidak lagi tertahan di "Mengambil info".
+- Status validasi: NOT VERIFIED.
+
 ## Batch v26 (tanpa rilis) — 2026-12-24
 
 - Format teks progres diperbaiki (warning lint PluralsCandidate).
